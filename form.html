@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Интернет-магазин игр</title>
+    
+    <link rel="stylesheet" href="styleform.css">
+  </head>
+
+  <body>
+    <header class="site-header">
+
+    <div class="logo">
+        <a href="#">Интернет-магазин игр</a>
+    </div>
+
+        <h1>Поиграем</h1>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="inf.html">Категории</a></li>
+                <li><a href="form.html">Контакты</a></li>
+            </ul>
+        </nav>
+
+    <div class="header-actions">
+        <button class="btn-cta">Войти</button>
+    </div>
+
+    </header>
+
+          <section>
+        <div class=content>
+          <form action="action_form_new.php" method="post">
+                    <h2>Мы ждём твоего сообщения!</h2>
+                    <fieldset>
+                      <label for="lastname">Фамилия:</label>
+                      <input type="text" name="lastname" id="lastname">
+                    </fieldset>
+                  
+                    <fieldset>
+                      <label for="firstname">Имя:</label>
+                      <input type="text" name="firstname" id="firstname" required>
+                    </fieldset>
+                  
+                    <fieldset>
+                      <label for="name">  Ваш номер телефона:</label>
+                      <input type="text" id="phon" placeholder="+7 ">
+                    </fieldset>
+                    <input type="submit" value="Отправить">
+                  </form>
+          </div>
+          <div id="message" style="text-align: center; color: #1d9b9f;"></div>
+          <script>
+              const form = document.querySelector('form');
+              const messageDiv = document.getElementById('message');
+
+              form.addEventListener('submit', function(event) {
+                  event.preventDefault();
+                  messageDiv.textContent = 'Вы отправили данные';
+                  messageDiv.style.display = 'block'; // Показываем сообщение
+              });
+          </script>
+      </section>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Все права защищены</p>
+        </footer>
+
+  </body>
+
+</html>

@@ -1,0 +1,217 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- НАСТРОЙКА ФЛЕКС-КОНТЕЙНЕРА (ХЕДЕРА) --- */
+.site-header {
+    background-color: #ffffff;
+    padding: 15px 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    
+    display: flex;             /* 1. Включаем Flexbox */
+    justify-content: space-between; /* 2. Распределяем блоки: Логотип — слева, Меню — в центре, Кнопка — справа */
+    align-items: center;       /* 3. Выравниваем все три блока строго по вертикальному центру */
+}
+
+/* Стили для логотипа */
+.logo a {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+/* --- НАСТРОЙКА МЕНЮ (Внутренний Флекс-контейнер) --- */
+.nav-links {
+    display: flex;             /* Меню тоже становится флекс-контейнером для своих ссылок */
+    gap: 30px;                 /* Задаем современный чистый отступ между ссылками */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+    color: #3498db;            /* Подсветка активной ссылки при наведении */
+}
+
+/* --- НАСТРОЙКА ПРАВОЙ ЧАСТИ (Еще один внутренний Флекс) --- */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;                 /* Отступ между телефоном и кнопкой */
+}
+
+.btn-cta {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-cta:hover {
+    background-color: #2980b9;
+}
+
+/* --- АДАПТИВНОСТЬ ДЛЯ СМАРТФОНОВ --- */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column; /* На смартфонах выстраиваем Лого, Меню и Кнопку друг под друга */
+        gap: 15px;              /* Добавляем вертикальные отступы между ними */
+        padding: 15px;
+    }
+    
+    .nav-links {
+        gap: 15px;              /* Делаем отступы между ссылками чуть компактнее */
+    }
+}
+
+
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;          /* Делаем его жирным и мощным */
+    font-size: 42px;           /* Крупный размер */
+    color: #2c3e50;            /* Глубокий темно-синий цвет */
+    letter-spacing: -1px;      /* Слегка сжимаем буквы для стильного вида */
+    margin-bottom: 20px;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    
+    /* Включаем Flexbox для body, чтобы управлять прижатием футера */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Растягивает body на всю высоту экрана телефона или монитора */
+}
+
+
+section {
+    flex-grow: 1; /* Заставляет секцию занимать всё свободное место на экране */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Центрирует форму по вертикали */
+    align-items: center;     /* Центрирует форму по горизонтали */
+    padding: 40px 20px;
+}
+
+/* Контейнер карточки формы */
+.content {
+    background-color: #ffffff;
+    max-width: 450px; /* Оптимальная ширина для аккуратной формы */
+    width: 100%;
+    padding: 35px;
+    border-radius: 12px; /* Мягкие скругленные углы */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Красивая объемная тень */
+    margin-bottom: 20px; /* Отступ до сообщения об успешной отправке */
+}
+
+/* Заголовок формы */
+form h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: #2c3e50;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Контейнеры полей ввода (fieldset) */
+form fieldset {
+    border: none; /* Убираем стандартную уродливую рамку fieldset */
+    margin-bottom: 20px; /* Расстояние между полями */
+    display: flex;
+    flex-direction: column; /* Метка над полем ввода */
+    gap: 8px; /* Расстояние между текстом метки и инпутом */
+}
+
+/* Названия полей (label) */
+form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555555;
+}
+
+/* Поля ввода (input) */
+form input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    color: #2c3e50;
+    background-color: #f8f9fa;
+    border: 1px solid #dcdde1;
+    border-radius: 6px;
+    outline: none;
+    transition: all 0.3s ease; /* Плавный переход при фокусе */
+}
+
+/* Эффект при клике на поле ввода */
+form input[type="text"]:focus {
+    background-color: #ffffff;
+    border-color: #3498db; /* Синий цвет в цвет вашего сайта */
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15); /* Мягкое свечение */
+}
+
+/* Кнопка отправки */
+form input[type="submit"] {
+    width: 100%; /* Кнопка на всю ширину формы */
+    background-color: #3498db;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+/* Эффекты для кнопки */
+form input[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+form input[type="submit"]:active {
+    transform: scale(0.98); /* Легкий эффект нажатия */
+}
+
+/* Блок уведомления об отправке */
+#message {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 20px;
+    background-color: rgba(29, 155, 159, 0.1); /* Легкий бирюзовый фон */
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+
+.main-footer {
+    background-color: #1a252f; /* Красивый темно-синий цвет */
+    color: #ffffff;            /* Белый цвет текста */
+    padding: 20px;             /* Отступы внутри футера, чтобы он не был слишком узким */
+    
+    /* Магия Flexbox для центрирования текста */
+    display: flex;
+    justify-content: center;   /* Центрирует текст по горизонтали */
+    align-items: center;       /* Центрирует текст по вертикали */
+    
+    /* Магия для прижатия к низу */
+    margin-top: auto;          /* Автоматически забирает всё свободное место сверху и толкает футер в самый низ */
+}
